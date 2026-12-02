@@ -1,0 +1,25 @@
+
+ELECTRONICS BOOK ASSISTANT
+RETRIEVAL EVALUATION RESULTS
+
+Total Questions: 10
+
+1. Vector-only Retrieval
+   Hits: 7 / 10
+   Top-5 Hit Rate: 70.0%
+
+2. Improved Hybrid Retrieval
+   Hits: 8 / 10
+   Top-5 Hit Rate: 80.0%
+
+Improvement: 10 percentage points
+
+Methods Used:
+- FAISS Vector Search
+- BM25 Keyword Search
+- Reciprocal Rank Fusion (RRF)
+- Cross-Encoder Reranking
+
+Result:
+Hybrid retrieval with reranking achieved a
+higher Top-5 hit rate than vector-only retrieval.

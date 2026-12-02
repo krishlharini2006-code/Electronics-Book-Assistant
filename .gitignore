@@ -1,0 +1,29 @@
+# Textbook and reference PDFs (never upload to GitHub)
+books/
+reference/
+*.pdf
+
+# Python virtual environment
+.venv/
+venv/
+env/
+
+# Environment variables and API keys
+.env
+.env.*
+
+# Generated indexes, embeddings, and extracted data
+*.faiss
+
+*.pkl
+*.npy
+
+# Python cache and editor files
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
