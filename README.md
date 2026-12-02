@@ -145,3 +145,40 @@ Electronic_book/
 ## Author
 
 Electronics Book Assistant Project
+
+## Setup Instructions
+
+### 1. Clone the repository
+
+git clone https://github.com/krishlharini2006-code/Electronics-Book-Assistant.git
+
+cd Electronics-Book-Assistant
+
+### 2. Install dependencies
+
+pip install -r requirements.txt
+
+### 3. Add textbook PDFs
+
+Place these two PDFs inside the books/ folder:
+
+- Fiore_DC_Electrical_Circuit_Analysis.pdf
+- Fiore_Semiconductor_Devices.pdf
+
+### 4. Build the search index
+
+python src/extract_and_chunk.py
+
+python src/build_vector_index.py
+
+### 5. Configure Gemini API
+
+In PowerShell:
+
+$env:GEMINI_API_KEY="YOUR_GEMINI_API_KEY"
+
+Each user must provide their own API key.
+
+### 6. Run the application
+
+streamlit run app.py
