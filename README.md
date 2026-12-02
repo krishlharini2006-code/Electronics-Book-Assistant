@@ -182,3 +182,7 @@ Each user must provide their own API key.
 ### 6. Run the application
 
 streamlit run app.py
+
+## Demo Video
+
+[Watch the Electronics Book Assistant Demo](https://drive.google.com/file/d/1cezJO2bKn8Rzd3TY5M1CPI3VFoVoJ4SR/view?usp=sharing)
