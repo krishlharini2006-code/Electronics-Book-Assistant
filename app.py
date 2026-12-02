@@ -1,4 +1,3 @@
-
 import streamlit as st
 import sys
 from pathlib import Path
@@ -42,9 +41,9 @@ with tab1:
         with st.chat_message(message["role"]):
             st.markdown(message["content"])
 
-            # Display saved sources for assistant messages
+            # Display retrieved textbook passages
             if message["role"] == "assistant" and "sources" in message:
-                with st.expander("📚 View Sources"):
+                with st.expander("🔎 View Retrieved Textbook Passages"):
                     for source in message["sources"]:
                         st.markdown(f"**Book:** {source['book']}")
                         st.markdown(f"**Section:** {source['section']}")
@@ -75,22 +74,15 @@ with tab1:
 
                     st.markdown(answer)
 
-                    # Display retrieved textbook sources
-                    st.markdown("### 📚 Sources")
+                    # Display retrieved textbook passages
+                    with st.expander("🔎 View Retrieved Textbook Passages"):
+                        for source in sources:
+                            st.markdown(f"**Book:** {source['book']}")
+                            st.markdown(f"**Section:** {source['section']}")
+                            st.markdown(f"**PDF Page:** {source['page']}")
+                            st.divider()
 
-                    for source in sources:
-                        st.markdown(
-                            f"""
-                            **Book:** {source['book']}
-
-                            **Section:** {source['section']}
-
-                            **PDF Page:** {source['page']}
-                            """
-                        )
-                        st.divider()
-
-                    # Save answer and sources in chat history
+                    # Save answer and passages in chat history
                     st.session_state.messages.append(
                         {
                             "role": "assistant",
@@ -113,6 +105,8 @@ with tab2:
         "Choose what to calculate",
         ["Voltage", "Current", "Resistance"]
     )
+
+    # -------- VOLTAGE --------
 
     if operation == "Voltage":
 
@@ -139,6 +133,11 @@ with tab2:
                 st.success(f"Answer: {result['answer']}")
                 st.write("Formula:", result["formula"])
                 st.write("Substitution:", result["substitution"])
+                st.write("Textbook:", result["source"]["book"])
+                st.write("Section:", result["source"]["section"])
+                st.write("PDF Page:", result["source"]["pdf_page"])
+
+    # -------- CURRENT --------
 
     elif operation == "Current":
 
@@ -165,6 +164,11 @@ with tab2:
                 st.success(f"Answer: {result['answer']}")
                 st.write("Formula:", result["formula"])
                 st.write("Substitution:", result["substitution"])
+                st.write("Textbook:", result["source"]["book"])
+                st.write("Section:", result["source"]["section"])
+                st.write("PDF Page:", result["source"]["pdf_page"])
+
+    # -------- RESISTANCE --------
 
     else:
 
@@ -191,3 +195,6 @@ with tab2:
                 st.success(f"Answer: {result['answer']}")
                 st.write("Formula:", result["formula"])
                 st.write("Substitution:", result["substitution"])
+                st.write("Textbook:", result["source"]["book"])
+                st.write("Section:", result["source"]["section"])
+                st.write("PDF Page:", result["source"]["pdf_page"])
